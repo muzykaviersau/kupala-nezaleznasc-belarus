@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="be">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Янка Купала | Музыка Вершаў</title>
+
+    <meta name="description" content="PROJECT_DESCRIPTION" />
+    <meta name="author" content="Музыка Вершаў" />
+    <meta name="theme-color" content="#1a1a1a" />
+
+    <meta property="og:title" content="Янка Купала | Музыка Вершаў" />
+    <meta property="og:description" content="PROJECT_DESCRIPTION" />
+    <meta
+      property="og:image"
+      content="PROJECT_URL/images/PROJECT_OG_IMAGE.jpg"
+    />
+    <meta property="og:image:alt" content="Янка Купала | Музыка Вершаў" />
+    <meta property="og:url" content="PROJECT_URL" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="be_BY" />
+    <meta property="og:site_name" content="Музыка Вершаў" />
+
+    <link rel="canonical" href="PROJECT_URL" />
+    <link rel="icon" href="icons/favicon.png" type="image/png" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: "CormorantLocal";
+        src: url("fonts/cormorant-regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: "CormorantLocal";
+        src: url("fonts/cormorant-semibold.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+      }
+      body {
+        min-height: 100vh;
+
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)),
+          url("images/PROJECT_BACKGROUND.webp");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      .realname {
+        margin-left: 0;
+        margin-top: -5px;
+        margin-bottom: 25px;
+        color: #b8aa8e;
+        font-family: Inter, sans-serif;
+        font-size: 12px;
+        font-weight: 300;
+        letter-spacing: 0.4px;
+      }
+      .project-note {
+        background: transparent;
+        text-align: center;
+        margin-top: 20px;
+        position: relative;
+        z-index: 2;
+      }
+      .divider-line {
+        position: absolute;
+
+        left: 58%;
+
+        top: -97px;
+
+        height: 900px;
+
+        width: 1px;
+
+        background: rgba(255, 255, 255, 0.35);
+      }
+      .layout {
+        min-height: 820px;
+        display: flex;
+        gap: 40px;
+        max-width: 1400px;
+        margin: auto;
+        align-items: flex-start;
+      }
+      .title {
+        font-family: "CormorantLocal", serif;
+        font-size: 82px;
+        font-weight: 700;
+        color: #d9c39a;
+        margin: 0;
+        line-height: 1;
+      }
+
+      .subtitle {
+        font-size: 11px;
+        color: #c9c9c9;
+        margin-top: -8px;
+        margin-left: 127px;
+      }
+      .work-title {
+        text-align: center;
+        margin-top: 90px;
+        margin-right: 0;
+        margin-bottom: 0;
+        font-family: "CormorantLocal", serif;
+        font-size: 24px;
+        font-weight: 600;
+        color: #d9c39a;
+        letter-spacing: 0.5px;
+      }
+      .video-panel {
+        margin-top: 25px;
+
+        width: 800px;
+        min-height: 450px;
+
+        border-radius: 12px;
+        overflow: hidden;
+
+        background: rgba(0, 0, 0, 0.35);
+
+        border: 1px solid rgba(216, 179, 106, 0.25);
+      }
+      .video-panel iframe {
+        width: 100%;
+        height: 450px;
+        border: 0;
+      }
+      .left {
+        background: transparent;
+        position: relative;
+        overflow: visible;
+        padding-right: 80px;
+        padding-left: 20px;
+        flex: 5;
+      }
+
+      .right {
+        transform: translate(30px, 0);
+      }
+      .description {
+        overflow: hidden;
+        position: relative;
+        height: 890px;
+        width: 535px;
+        max-width: 820px;
+
+        margin: 1px auto;
+
+        color: #fafafa;
+        font-family: Inter, sans-serif;
+        font-weight: 350;
+        font-size: 13px;
+        line-height: 1.65;
+        letter-spacing: 0;
+        background:
+          linear-gradient(rgba(60, 50, 40, 0.75), rgba(60, 50, 40, 0.75)),
+          url("images/PROJECT_POEM_BACKGROUND.jpg");
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+
+        border-right: 3px solid #c18b3a;
+        border-radius: 12px;
+      }
+      .poem-bg {
+        position: absolute;
+
+        inset: 0;
+
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2)),
+          url("images/PROJECT_POEM_BACKGROUND.jpg");
+
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+      }
+      .prayer-text {
+        width: 300px;
+        margin: 0 120px auto;
+        font-size: 13px;
+        line-height: 1.2;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+      }
+      .poem-text strong {
+        color: #e5cfa0;
+      }
+      .poem-text em {
+        color: #e3d0aa;
+      }
+      .poem-text p:last-child {
+        opacity: 0.7;
+        font-size: 12px;
+      }
+      .poem-text {
+        position: absolute;
+        top: 30px;
+        left: 37px;
+
+        width: 470px;
+
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .poem-header {
+        text-align: center;
+        margin-bottom: 0;
+      }
+      .poem-columns {
+        display: flex;
+        gap: 12px;
+      }
+      .poem-column {
+        flex: 1;
+      }
+      .poem-end-date {
+        text-align: center;
+        margin-top: 20px;
+        opacity: 0.7;
+      }
+      .description p {
+        margin-bottom: 16px;
+        width: 100%;
+        max-width: none;
+      }
+      .mobile-caption {
+        display: none;
+      }
+
+      .hero {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .mini-cover {
+        width: 300px;
+        height: 380px;
+        object-fit: cover;
+        border-radius: 12px;
+        flex-shrink: 0;
+      }
+      .ig-link {
+        transform: translateY(-18px);
+      }
+      .hero-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 10px;
+      }
+      .project-brand {
+        background: transparent;
+
+        padding: 6px 8px;
+        position: fixed;
+        left: 14px;
+        bottom: 90px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.8s ease;
+        z-index: 999;
+      }
+      .project-brand.poem-ending {
+        opacity: 1;
+        visibility: visible;
+      }
+      .social-icons {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        transform: translateY(-22px) translateX(20px);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+
+        pointer-events: none;
+      }
+
+      .hero-info h1 {
+        padding-left: 40px;
+        margin: 0 0 10px;
+      }
+      .mobile-independence {
+        display: none;
+      }
+      .mobile-work-title {
+        display: none;
+      }
+      @font-face {
+        font-family: "Cormorant";
+        src: url("fonts/Cormorant-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: "Cormorant";
+        src: url("fonts/Cormorant-SemiBold.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+      }
+
+      @media (max-width: 900px) {
+        a {
+          -webkit-tap-highlight-color: transparent;
+        }
+        .layout {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+
+          width: 100%;
+          max-width: 100%;
+          margin: 0;
+        }
+        .left {
+          border-right: none;
+          padding-left: 0;
+          padding-right: 0;
+          width: 100%;
+          flex: none;
+        }
+        .hero {
+          display: block;
+          width: 300px;
+          margin: 0 auto;
+          position: relative;
+        }
+        .mobile-caption {
+          width: 300px;
+          max-width: 300px;
+          margin-left: auto;
+          margin-right: auto;
+          margin-top: 42px;
+          display: block;
+          text-align: center;
+        }
+
+        .mobile-author {
+          font-family: "CormorantLocal", serif;
+          font-weight: 600;
+          margin-bottom: 22px;
+          font-size: 22px;
+          color: #d9c39a;
+        }
+        .realname {
+          display: none;
+        }
+        .mobile-years {
+          font-family: "CormorantLocal", serif;
+          font-size: 14px;
+          color: #bfbfbf;
+          line-height: 1.4;
+        }
+        .mobile-realname {
+          font-family: "Cormorant", serif;
+        }
+        .project-note {
+          margin: 35px 0 40px;
+        }
+        .title {
+          display: none;
+        }
+        .hero-info .work-title {
+          display: none;
+        }
+
+        .video-panel {
+          width: 300px;
+          min-height: auto;
+          margin: 20px auto;
+        }
+
+        .video-panel iframe {
+          height: 170px;
+        }
+        .mobile-independence {
+          display: block;
+          text-align: center;
+          margin-top: 15px;
+          margin-bottom: 25px;
+          color: #b8aa8e;
+        }
+        .mobile-work-title {
+          display: block;
+          text-align: center;
+          font-family: "CormorantLocal", serif;
+          font-size: 19px;
+          font-weight: 600;
+          color: #d9c39a;
+          margin: 20px 0;
+        }
+        .subtitle {
+          display: none;
+        }
+        .right {
+          width: 100%;
+          max-width: 100%;
+          transform: none;
+          flex: none;
+        }
+        .poem-bg {
+          background:
+            linear-gradient(
+              to bottom,
+              rgba(0, 0, 0, 0.45),
+              rgba(0, 0, 0, 0.25)
+            ),
+            url("images/PROJECT_POEM_BACKGROUND.jpg");
+          filter: blur(2px);
+          opacity: 0.8;
+          background-size: 1100px auto;
+          background-position: -8px top;
+          background-repeat: no-repeat;
+        }
+        .description {
+          min-height: 890px;
+          width: calc(100vw - 30px);
+          max-width: 480px;
+          margin-left: auto;
+          margin-right: auto;
+          margin-top: -40px;
+
+          box-sizing: border-box;
+          overflow: hidden;
+          height: auto;
+          padding: 40px 0px 130px 11px;
+          color: #fcf5f1;
+
+          border-right: 3px solid #c18b3a;
+          background-size: cover;
+          background-position: center;
+        }
+
+        .prayer-text {
+          width: 100%;
+          margin: 0;
+          box-sizing: border-box;
+          font-size: 12.7px;
+          line-height: 1.2;
+        }
+        .poem-columns {
+          flex-direction: column;
+          display: block;
+        }
+        .poem-column {
+          width: 100%;
+        }
+        .project-brand {
+          position: fixed;
+          left: 40px;
+          bottom: 12px;
+
+          gap: 10px;
+
+          transition: opacity 0.8s ease;
+        }
+
+        .social-icons img {
+          width: 18px;
+          height: 18px;
+        }
+        .project-brand.poem-ending {
+          opacity: 0.55;
+        }
+        .mv-logo {
+          height: 22px;
+        }
+        h1 {
+          font-size: 42px;
+        }
+        .poem-text {
+          position: relative;
+          left: 0;
+          top: 0;
+          width: auto;
+        }
+        .divider-line {
+          display: none;
+        }
+        .social-icons {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+        .description::after {
+          content: "";
+          position: absolute;
+
+          left: 0;
+          right: 0;
+          bottom: 0;
+
+          height: 2px;
+
+          background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0),
+            rgba(0, 0, 0, 0.95)
+          );
+
+          pointer-events: none;
+        }
+      }
+
+      .project-brand:hover {
+        transition: opacity 0.3s ease;
+      }
+      .social-icons img {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+
+      .mv-logo {
+        height: 90px;
+        width: auto;
+
+        opacity: 0.6;
+
+        transition:
+          opacity 0.3s ease,
+          filter 0.3s ease;
+      }
+      .poem-column p {
+        margin-bottom: 10px;
+      }
+
+      .project-brand.social-open .social-icons {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(-22px) translateX(0);
+        pointer-events: auto;
+      }
+      /* Навядзенне на МВ */
+
+      .project-brand:has(.mv-logo:hover) .social-icons img {
+        opacity: 1;
+      }
+
+      .project-brand:has(.mv-logo:hover) .mv-logo {
+        opacity: 1;
+
+        filter: brightness(1.2) drop-shadow(0 0 8px rgba(216, 179, 106, 0.35));
+      }
+
+      /* Навядзенне на Instagram */
+
+      .project-brand:has(.ig-link:hover) .ig-link img {
+        opacity: 1;
+      }
+
+      .project-brand:has(.ig-link:hover) .fb-link img,
+      .project-brand:has(.ig-link:hover) .mv-logo {
+        opacity: 0.25;
+      }
+
+      /* Навядзенне на Facebook */
+
+      .project-brand:has(.fb-link:hover) .fb-link img {
+        opacity: 1;
+      }
+
+      .project-brand:has(.fb-link:hover) .ig-link img,
+      .project-brand:has(.fb-link:hover) .mv-logo {
+        opacity: 0.25;
+      }
+      .project-note .heritage {
+        font-size: 8px;
+        color: rgba(217, 195, 154, 0.6);
+        letter-spacing: 0.5px;
+      }
+
+      .project-note .project-credit {
+        margin-top: 8px;
+        font-size: 10px;
+        color: rgba(181, 181, 181, 0.55);
+      }
+
+      .project-note .project-credit a {
+        color: #b8843c;
+        text-decoration: none;
+      }
+
+      .project-note .project-credit a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <div class="left">
+        <div class="hero">
+          <img src="images/janka-kupala-cover.jpg" class="mini-cover" />
+          <div class="hero-info">
+            <h1 class="title">Янка<br />Купала</h1>
+            <div class="subtitle">7.VII.1882 – 28.VI.1942</div>
+            <div class="work-title">ПАЎСТАНЬ З НАРОДУ НАШАГА...</div>
+          </div>
+        </div>
+        <div class="mobile-caption">
+          <div class="mobile-author">Янка Купала</div>
+          <div class="mobile-years">7.VII.1882 – 28.VI.1942</div>
+        </div>
+        <div class="mobile-work-title">ПАЎСТАНЬ З НАРОДУ НАШАГА...</div>
+        <div class="video-panel">
+          <iframe
+            src="https://www.youtube.com/embed/lGV8tbQg4tU"
+            title="Паўстань з народу нашага"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+        <div class="mobile-realname mobile-independence">
+          Да Дня Незалежнасці Беларусі<br />
+          25 жнівень 1991
+        </div>
+        <div class="credit-panel">
+          <div class="project-note">
+            <div class="realname">
+              Да Дня Незалежнасці Беларусі<br />25 жнівень 1991
+            </div>
+            <div class="heritage">
+              З ПАВАГАЙ ДА АЎТАРАЎ І ЛЮБОЎЮ ДА БЕЛАРУСКАЙ СПАДЧЫНЫ
+            </div>
+
+            <div class="project-credit">
+              Музыка створана пры дапамозе
+              <a
+                href="https://meloflow.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                MeloFlow
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- left -->
+      <div class="divider-line"></div>
+      <div class="right">
+        <div class="description">
+          <div class="poem-bg"></div>
+
+          <div class="poem-text">
+            <div class="poem-header">
+              <strong>Зянон ПАЗЬНЯК</strong><br />
+              <em>“Сэсія незалежнасьці”</em><br />
+              <strong>МАЛІТВА ЗА БЕЛАРУСЬ</strong>
+            </div>
+            <div class="prayer-text">
+              <p>
+                У імя Айца, і Сына, і Сьвятога Духа. Амінь.<br />
+                Божа ўсемагутны, адхіні напасьці ад <br />
+                Бацькаўшчыны нашай Беларусі, захавай на <br />
+                вякі вечныя край вольным, зямлю плоднай, <br />
+                як маці вагітная, паветра чыстым, ваду зда- <br />
+                ровай, нетры непарушнымі, каб цешылася з <br />
+                ласкі Тваёй усё жывое: і чалавек, і птушка, і <br />
+                жывёліна, і рыба, і малая казурка.
+              </p>
+
+              <p>
+                Ойча Нябесны, дабраслаў люд беларускі як <br />
+                у краю, так і далёка па-за яго межамі. Захавай <br />
+                ад варожага ўціску, вайны, голаду, мору, агню <br />
+                пякельнага, патопу, д’ябальскай сілы чарно- <br />
+                быльскай, а таксама ад брацкай нязгоды. <br />
+                Дабраслаў на еднасьць і ўзаемадапамогу <br />
+                люд беларускі ў кожным месцы зямлі Тваёй, <br />
+                накіруй на шлях дабра і справядлівасьці, спа- <br />
+                гады да блізкіх і далёкіх нашых. <br />
+                Памажы нам захаваць у сэрцах веру нашу і <br />
+                славіць Сьвятое імя Тваё на сьвятой мове на- <br />
+                шай роднай беларускай.
+              </p>
+
+              <p>
+                Дай спазнаць літасьць Тваю, выбач нам <br />
+                грахі нашыя: злабу і гультайства, распу- <br />
+                сту і хцівасьць, а роўна ж і абыякавасьць да <br />
+                лёсу Беларусі і да гора людзкога. Адвядзі нас <br />
+                ад спакусы, здрады і нявернасьці, крывой <br />
+                прысягі, слоў аблудных і іншых учынкаў, што <br />
+                губяць душы нашы і нясуць сорам Краю наша- <br />
+                му. Сьцеражы нас, Божа, ад грэху халуйства, <br />
+                ад прыніжэньня годнасьці Бацькаўшчыны і <br />
+                нашага народу беларускага.
+              </p>
+
+              <p>
+                He карай нас бяспамяцтвам і ня дай забыц- <br />
+                ца сьвятой мовы нашай беларускай, гісторыі <br />
+                і традыцыяў нашых, а дай сілы і шчырасьці <br />
+                з адданай любоўю і пашанаю прымнажаць <br />
+                спрадвечнае і высокароднае, што стварылі да <br />
+                нас продкі нашы.
+              </p>
+
+              <p>
+                Божа магутны. Божа літасьцівы, пашлі <br />
+                нам сілы і цярпеньня ў стараньнях нашых <br />
+                аб росквіце і волі Бацькаўшчыны нашай і <br />
+                дай нам бязьмерную любоў, каб мы бясконца <br />
+                любілі сьвятую Беларусь, і захавай яе нам на <br />
+                векі вечныя.
+              </p>
+
+              <p>Амінь.</p>
+              <p>Нью Йорк 2011</p>
+            </div>
+            <p class="poem-end-date"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- right -->
+    <!-- layout -->
+    <div class="project-brand">
+      <div class="social-icons">
+        <a
+          class="ig-link"
+          href="https://www.instagram.com/alehlazouski/"
+          target="_blank"
+        >
+          <img src="icons/instagram-white.png" />
+        </a>
+
+        <a
+          class="fb-link"
+          href="https://www.facebook.com/muzykaviersau"
+          target="_blank"
+        >
+          <img src="icons/facebook-white.png" />
+        </a>
+      </div>
+
+      <a href="https://muzykaviersau.github.io/bibliateka/">
+        <img
+          src="icons/mv-logo-white.png"
+          alt="Бібліятэка Музыкі Вершаў"
+          class="mv-logo"
+        />
+      </a>
+    </div>
+    <script>
+      const brand = document.querySelector(".project-brand");
+
+      let hideTimer;
+
+      function showSocials() {
+        clearTimeout(hideTimer);
+        brand.classList.add("social-open");
+      }
+
+      function hideSocials() {
+        hideTimer = setTimeout(() => {
+          brand.classList.remove("social-open");
+        }, 5000);
+      }
+
+      brand.addEventListener("mouseenter", showSocials);
+      brand.addEventListener("mouseleave", hideSocials);
+      const trigger = document.querySelector(".poem-end-date");
+
+      window.addEventListener("scroll", () => {
+        const rect = trigger.getBoundingClientRect();
+
+        if (rect.top <= window.innerHeight) {
+          brand.classList.add("poem-ending");
+        } else {
+          brand.classList.remove("poem-ending");
+        }
+      });
+    </script>
+  </body>
+</html>

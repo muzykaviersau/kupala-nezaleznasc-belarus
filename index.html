@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="image" href="images/kupala-nezaleznasc-bg.webp" />
 
     <title>Купала. Незалежнасьць. Беларусь. | Музыка Вершаў</title>
 
@@ -53,6 +54,9 @@
       rel="stylesheet"
     />
     <style>
+      html {
+  background-color: #1a1a1a;
+}
       @font-face {
         font-family: "CormorantLocal";
         src: url("fonts/cormorant-regular.woff2") format("woff2");
@@ -68,6 +72,7 @@
       }
       body {
         min-height: 100vh;
+        margin: 0;
 
         background:
           linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)),
@@ -638,6 +643,15 @@
       .project-note .project-credit a:hover {
         text-decoration: underline;
       }
+      @media (min-width: 901px) {
+  body {
+    min-height: calc(100vh + 20px);
+  }
+
+  .layout {
+    padding-top: 10px;
+  }
+}
     </style>
   </head>
   <body>
